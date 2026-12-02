@@ -1,0 +1,9 @@
+// Local-only demonstration: no network requests or personal data storage.
+const $=id=>document.getElementById(id);
+$('menu').addEventListener('click',()=>{const open=$('nav').classList.toggle('open');$('menu').setAttribute('aria-expanded',String(open));});
+const now=new Date();const today=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+$('depart').min=today;$('return').min=today;
+$('depart').addEventListener('change',()=>{$('return').min=$('depart').value||today;});
+$('trip').addEventListener('change',()=>{const one=$('trip').value==='One way';$('returnLabel').hidden=one;$('return').required=!one;});
+$('search').addEventListener('submit',e=>{e.preventDefault();$('results').replaceChildren();const from=$('from').value,to=$('to').value;if(from===to){$('searchMessage').textContent='Choose a destination different from your departure city.';return;}if($('trip').value==='Return'&&$('return').value<$('depart').value){$('searchMessage').textContent='Choose a return date on or after departure.';return;}$('searchMessage').textContent='Two sample flights found. Prices are illustrative only.';[189,249].forEach((price,i)=>{const card=document.createElement('article');card.className='result';const h=document.createElement('h3');h.textContent=`${from} to ${to} • ${i===0?'09:00':'15:30'}`;const p=document.createElement('p');p.textContent=`Demo fare: AUD $${price*Number($('passengers').value)*($('trip').value==='Return'?2:1)} total • ${$('trip').value}`;card.append(h,p);$('results').append(card);});});
+$('manage').addEventListener('submit',e=>{e.preventDefault();$('bookingMessage').textContent=$('ref').value.toUpperCase()==='ABC123'&&$('surname').value.trim().toLowerCase()==='demo'?'Sample booking found: Melbourne to Sydney. Status: confirmed (demo).':'Booking not found. Try ABC123 and Demo.';});
